@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✦ 英语启蒙乐园 · NEON PETALS</title>
+<link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   CSS Variables & Reset
+   ============================================ */
+:root {
+  --bg-deep: #0A0A1A;
+  --bg-mid: #0F0F28;
+  --bg-card: rgba(20, 18, 50, 0.65);
+  --bg-card-hover: rgba(28, 24, 66, 0.78);
+  --neon-pink: #FF5EAB;
+  --neon-pink-glow: rgba(255, 94, 171, 0.45);
+  --neon-cyan: #4DD9FF;
+  --neon-cyan-glow: rgba(77, 217, 255, 0.4);
+  --neon-mint: #3DFCB4;
+  --neon-mint-glow: rgba(61, 252, 180, 0.4);
+  --neon-lavender: #B18BFF;
+  --neon-lavender-glow: rgba(177, 139, 255, 0.45);
+  --neon-amber: #FFB84D;
+  --neon-amber-glow: rgba(255, 184, 77, 0.4);
+  --text-bright: #F0EDFF;
+  --text-medium: #A8A2CC;
+  --text-dim: #6B6599;
+  --border-glow: rgba(140, 120, 220, 0.25);
+  --radius-xl: 28px;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 11px;
+  --transition-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Quicksand', 'Microsoft YaHei', sans-serif;
+  font-weight: 600;
+  background: var(--bg-deep);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  color: var(--text-bright);
+}
+
+/* ── Cosmic Grid Background ── */
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 30% 40%, rgba(120, 60, 180, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 72% 25%, rgba(50, 150, 220, 0.10) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 45% at 60% 75%, rgba(255, 94, 171, 0.06) 0%, transparent 70%);
+}
+body::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    linear-gradient(rgba(100, 80, 180, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100, 80, 180, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 70%);
+}
+
+/* ── Floating Particles ── */
+.particle {
+  position: fixed; pointer-events: none; z-index: 0;
+  border-radius: 50%;
+  animation: driftFloat 8s ease-in-out infinite;
+}
+.particle:nth-child(1) { left: 10%; top: 20%; width: 4px; height: 4px; background: var(--neon-pink); box-shadow: 0 0 8px var(--neon-pink-glow); animation-delay: 0s; }
+.particle:nth-child(2) { left: 18%; top: 55%; width: 3px; height: 3px; background: var(--neon-cyan); box-shadow: 0 0 7px var(--neon-cyan-glow); animation-delay: 1.4s; }
+.particle:nth-child(3) { left: 35%; top: 15%; width: 5px; height: 5px; background: var(--neon-lavender); box-shadow: 0 0 10px var(--neon-lavender-glow); animation-delay: 2.8s; }
+.particle:nth-child(4) { left: 52%; top: 60%; width: 3px; height: 3px; background: var(--neon-mint); box-shadow: 0 0 6px var(--neon-mint-glow); animation-delay: 0.6s; }
+.particle:nth-child(5) { left: 65%; top: 10%; width: 4px; height: 4px; background: var(--neon-amber); box-shadow: 0 0 8px var(--neon-amber-glow); animation-delay: 3.2s; }
+.particle:nth-child(6) { left: 78%; top: 45%; width: 5px; height: 5px; background: var(--neon-pink); box-shadow: 0 0 9px var(--neon-pink-glow); animation-delay: 1.8s; }
+.particle:nth-child(7) { left: 88%; top: 25%; width: 3px; height: 3px; background: var(--neon-cyan); box-shadow: 0 0 6px var(--neon-cyan-glow); animation-delay: 4s; }
+.particle:nth-child(8) { left: 42%; top: 80%; width: 4px; height: 4px; background: var(--neon-lavender); box-shadow: 0 0 8px var(--neon-lavender-glow); animation-delay: 2.2s; }
+.particle:nth-child(9) { left: 15%; top: 75%; width: 3px; height: 3px; background: var(--neon-amber); box-shadow: 0 0 5px var(--neon-amber-glow); animation-delay: 0.9s; }
+.particle:nth-child(10) { left: 70%; top: 35%; width: 4px; height: 4px; background: var(--neon-mint); box-shadow: 0 0 7px var(--neon-mint-glow); animation-delay: 3.6s; }
+@keyframes driftFloat {
+  0%, 100% { opacity: 0.3; transform: translateY(0) translateX(0); }
+  25% { opacity: 0.8; transform: translateY(-18px) translateX(8px); }
+  50% { opacity: 0.4; transform: translateY(-6px) translateX(-4px); }
+  75% { opacity: 0.9; transform: translateY(-22px) translateX(-6px); }
+}
+
+/* ── Main Container ── */
+.app-container {
+  position: relative; z-index: 1;
+  max-width: 920px; margin: 0 auto;
+  padding: 20px 20px 100px;
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+.app-header {
+  text-align: center; padding: 28px 0 14px;
+  animation: headerBounce 0.8s var(--transition-bounce);
+}
+@keyframes headerBounce {
+  0% { opacity: 0; transform: translateY(-30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.app-header .sun-icon {
+  font-size: 56px; display: block;
+  animation: sunPulse 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 18px var(--neon-amber-glow));
+}
+@keyframes sunPulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 16px var(--neon-amber-glow)); }
+  50% { transform: scale(1.08); filter: drop-shadow(0 0 28px var(--neon-amber-glow)); }
+}
+.app-header h1 {
+  font-family: 'Bubblegum Sans', cursive;
+  font-size: 2.6rem; font-weight: 400;
+  background: linear-gradient(135deg, var(--neon-pink), var(--neon-lavender), var(--neon-cyan));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 4px 0 2px;
+}
+.app-header .subtitle {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.95rem; color: var(--text-medium); font-weight: 600;
+}
+
+/* ── Progress Strip ── */
+.progress-strip {
+  display: flex; align-items: center; justify-content: center;
+  gap: 18px; flex-wrap: wrap;
+  margin-bottom: 24px; padding: 11px 22px;
+  background: var(--bg-card); backdrop-filter: blur(18px);
+  border: 1px solid var(--border-glow);
+  border-radius: 50px;
+  animation: fadeSlideUp 0.8s var(--transition-bounce) 0.2s both;
+}
+.progress-item {
+  display: flex; align-items: center; gap: 5px;
+  font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 700;
+  color: var(--text-medium);
+}
+.progress-item .pi-icon { font-size: 1rem; }
+.progress-item .pi-value { color: var(--neon-amber); }
+
+/* ── View Container ── */
+.view { display: none; }
+.view.active { display: block; }
+.view.fade-in { animation: fadeSlideUp 0.5s var(--transition-bounce); }
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Module Cards (Home) ── */
+.home-modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+.module-card {
+  position: relative; overflow: hidden;
+  background: var(--bg-card); backdrop-filter: blur(18px);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-xl);
+  padding: 30px 22px 26px;
+  text-align: center; cursor: pointer;
+  transition: all 0.35s var(--transition-bounce);
+  animation: cardAppear 0.6s var(--transition-bounce) both;
+  touch-action: manipulation;
+}
+.module-card:nth-child(1) { animation-delay: 0.25s; }
+.module-card:nth-child(2) { animation-delay: 0.4s; }
+.module-card:nth-child(3) { animation-delay: 0.55s; }
+@keyframes cardAppear {
+  from { opacity: 0; transform: translateY(40px) scale(0.88); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.module-card .card-icon {
+  font-size: 58px; display: block; margin-bottom: 10px;
+  transition: transform 0.3s var(--transition-bounce);
+  filter: drop-shadow(0 0 10px rgba(177,139,255,0.3));
+}
+.module-card h2 {
+  font-family: 'Bubblegum Sans', cursive;
+  font-size: 1.4rem; font-weight: 400;
+  color: var(--text-bright); margin-bottom: 6px;
+}
+.module-card p {
+  font-family: 'Quicksand', sans-serif; font-size: 0.9rem;
+  color: var(--text-medium); line-height: 1.5; font-weight: 600;
+}
+.module-card .card-badge {
+  display: inline-block; margin-top: 12px;
+  padding: 6px 18px; border-radius: 50px;
+  font-family: 'Baloo 2', cursive; font-size: 0.76rem; font-weight: 700;
+  color: white;
+}
+/* Card accent borders */
+.module-card.card-alphabet { border-color: rgba(255,94,171,0.35); }
+.module-card.card-alphabet .card-badge { background: var(--neon-pink); }
+.module-card.card-alphabet .card-icon { filter: drop-shadow(0 0 12px var(--neon-pink-glow)); }
+.module-card.card-vocab { border-color: rgba(177,139,255,0.35); }
+.module-card.card-vocab .card-badge { background: var(--neon-lavender); }
+.module-card.card-vocab .card-icon { filter: drop-shadow(0 0 12px var(--neon-lavender-glow)); }
+.module-card.card-convo { border-color: rgba(61,252,180,0.35); }
+.module-card.card-convo .card-badge { background: var(--neon-mint); color: #0A0A1A; }
+.module-card.card-convo .card-icon { filter: drop-shadow(0 0 12px var(--neon-mint-glow)); }
+
+/* ── Back Button ── */
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--bg-card); backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glow);
+  border-radius: 50px;
+  padding: 10px 22px; margin-bottom: 18px;
+  font-family: 'Quicksand', sans-serif; font-size: 0.92rem; font-weight: 700;
+  color: var(--text-bright); cursor: pointer;
+  transition: all 0.25s var(--transition-bounce);
+}
+
+/* ── Section Title ── */
+.section-title {
+  font-family: 'Bubblegum Sans', cursive;
+  font-size: 1.45rem; font-weight: 400;
+  color: var(--text-bright);
+  margin-bottom: 4px; text-align: center;
+}
+.section-sub {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.82rem; color: var(--text-medium);
+  text-align: center; margin-bottom: 16px; font-weight: 600;
+}
+
+/* ── Alphabet Grid ── */
+.alphabet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+  gap: 12px;
+}
+.letter-card {
+  position: relative;
+  background: var(--bg-card); backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-md);
+  padding: 15px 6px 10px;
+  text-align: center; cursor: pointer;
+  transition: all 0.3s var(--transition-bounce);
+  animation: popIn 0.4s var(--transition-bounce) both;
+  touch-action: manipulation;
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+.letter-card.learned { border-color: var(--neon-mint); box-shadow: 0 0 12px var(--neon-mint-glow); }
+.letter-card.learned::after {
+  content: '⭐'; position: absolute; top: -9px; right: -9px; font-size: 14px;
+  filter: drop-shadow(0 0 4px rgba(255,184,77,0.6));
+}
+.letter-card .letter-big {
+  font-family: 'Baloo 2', cursive;
+  font-size: 2.5rem; font-weight: 800;
+  display: block; line-height: 1.05; color: var(--text-bright);
+}
+.letter-card .letter-small {
+  font-family: 'Baloo 2', cursive;
+  font-size: 0.82rem; font-weight: 600;
+  color: var(--text-medium);
+  display: block; margin-top: 1px;
+}
+.letter-card .letter-emoji { font-size: 1.5rem; display: block; margin-top: 4px; }
+.letter-card .letter-word {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.68rem; font-weight: 700; color: var(--text-dim);
+  display: block; margin-top: 2px;
+}
+
+/* Letter detail popup */
+.letter-detail {
+  display: none; position: fixed; inset: 0;
+  background: rgba(5,5,20,0.65); backdrop-filter: blur(8px);
+  z-index: 100; justify-content: center; align-items: center;
+}
+.letter-detail.active { display: flex; }
+.letter-detail-card {
+  background: var(--bg-mid); backdrop-filter: blur(24px);
+  border: 1px solid rgba(177,139,255,0.3);
+  border-radius: var(--radius-xl);
+  padding: 38px 34px; text-align: center;
+  max-width: 330px; width: 90%;
+  box-shadow: 0 0 60px rgba(120,60,180,0.25);
+  animation: popIn 0.4s var(--transition-bounce);
+}
+.letter-detail-card .detail-letter {
+  font-family: 'Baloo 2', cursive;
+  font-size: 5.5rem; font-weight: 800;
+  display: block; line-height: 1;
+  background: linear-gradient(135deg, var(--neon-pink), var(--neon-lavender));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 12px var(--neon-pink-glow));
+}
+.letter-detail-card .detail-emoji { font-size: 3.5rem; display: block; margin: 8px 0; }
+.letter-detail-card .detail-word {
+  font-family: 'Bubblegum Sans', cursive;
+  font-size: 1.8rem; font-weight: 400; color: var(--text-bright);
+}
+.letter-detail-card .sound-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 16px; padding: 12px 30px;
+  background: var(--neon-lavender); color: white;
+  border: none; border-radius: 50px;
+  font-family: 'Quicksand', sans-serif; font-size: 1.05rem; font-weight: 700;
+  cursor: pointer; transition: all 0.25s var(--transition-bounce);
+  box-shadow: 0 4px 20px var(--neon-lavender-glow);
+}
+.letter-detail-card .close-detail {
+  display: block; margin: 12px auto 0;
+  background: none; border: none;
+  font-family: 'Quicksand', sans-serif; font-size: 0.95rem;
+  color: var(--text-medium); cursor: pointer; padding: 8px 16px; font-weight: 700;
+}
+
+/* ── Vocabulary View ── */
+.vocab-tabs-wrapper { position: relative; margin-bottom: 18px; }
+.vocab-tabs-scroll {
+  display: flex; gap: 8px;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; padding: 4px 2px 8px;
+}
+.vocab-tabs-scroll::-webkit-scrollbar { display: none; }
+.vocab-tab {
+  flex-shrink: 0; scroll-snap-align: center;
+  padding: 10px 18px; border-radius: 50px;
+  border: 1px solid var(--border-glow);
+  background: var(--bg-card); backdrop-filter: blur(10px);
+  font-family: 'Baloo 2', cursive; font-size: 0.9rem; font-weight: 700;
+  color: var(--text-medium); cursor: pointer; white-space: nowrap;
+  transition: all 0.3s var(--transition-bounce);
+}
+.vocab-tab.active {
+  background: var(--neon-lavender); color: white;
+  border-color: var(--neon-lavender);
+  box-shadow: 0 4px 20px var(--neon-lavender-glow);
+}
+
+.vocab-info-bar {
+  display: flex; justify-content: center; align-items: center;
+  gap: 12px; margin-bottom: 16px;
+}
+.vocab-info-bar .info-badge {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.8rem; font-weight: 700; color: var(--text-medium);
+  background: var(--bg-card); backdrop-filter: blur(8px);
+  border: 1px solid var(--border-glow);
+  padding: 5px 14px; border-radius: 50px;
+}
+
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+  gap: 14px;
+}
+.vocab-card {
+  background: var(--bg-card); backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  padding: 22px 10px 16px;
+  text-align: center; cursor: pointer;
+  transition: all 0.3s var(--transition-bounce);
+  animation: popIn 0.4s var(--transition-bounce) both;
+  touch-action: manipulation;
+}
+.vocab-card .vocab-emoji { font-size: 2.8rem; display: block; margin-bottom: 8px; }
+.vocab-card .vocab-word {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.15rem; font-weight: 700; color: var(--text-bright);
+}
+.vocab-card .vocab-chinese {
+  font-family: 'Quicksand', 'Microsoft YaHei', sans-serif;
+  font-size: 0.78rem; color: var(--text-medium); margin-top: 2px; font-weight: 600;
+}
+
+.vocab-card.color-card .color-swatch {
+  width: 54px; height: 54px; border-radius: 50%;
+  margin: 0 auto 10px;
+  box-shadow: 0 0 18px rgba(0,0,0,0.4);
+  border: 2px solid rgba(255,255,255,0.1);
+}
+.vocab-card.number-card .number-dots {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 4px; margin-bottom: 8px; min-height: 24px;
+}
+.number-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--neon-amber); box-shadow: 0 0 4px var(--neon-amber-glow);
+}
+.vocab-card.shape-card .shape-svg { display: block; margin: 0 auto 10px; }
+
+/* ── Conversation View ── */
+.convo-list { display: flex; flex-direction: column; gap: 14px; }
+.convo-scene {
+  background: var(--bg-card); backdrop-filter: blur(14px);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  padding: 22px 20px; cursor: pointer;
+  transition: all 0.3s var(--transition-bounce);
+  animation: fadeSlideUp 0.5s var(--transition-bounce) both;
+}
+.convo-scene .scene-title {
+  font-family: 'Bubblegum Sans', cursive;
+  font-size: 1.05rem; font-weight: 400;
+  color: var(--text-bright); margin-bottom: 12px;
+}
+.convo-scene .scene-bubbles { display: flex; flex-direction: column; gap: 8px; }
+.convo-bubble {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 16px; border-radius: 20px;
+  font-family: 'Baloo 2', cursive;
+  font-size: 1rem; font-weight: 600;
+  max-width: 88%;
+}
+.convo-bubble.left {
+  align-self: flex-start;
+  background: rgba(77,217,255,0.12);
+  border: 1px solid rgba(77,217,255,0.2);
+  border-bottom-left-radius: 6px;
+}
+.convo-bubble.right {
+  align-self: flex-end;
+  background: rgba(61,252,180,0.1);
+  border: 1px solid rgba(61,252,180,0.2);
+  border-bottom-right-radius: 6px;
+}
+.convo-bubble .bubble-emoji { font-size: 1.3rem; }
+
+/* ── Reward Burst ── */
+.reward-burst {
+  position: fixed; pointer-events: none; z-index: 200;
+  font-size: 2rem;
+  animation: burstUp 1s ease-out forwards;
+}
+@keyframes burstUp {
+  0% { opacity: 1; transform: translateY(0) scale(0.4) rotate(0deg); }
+  50% { opacity: 1; transform: translateY(-55px) scale(1.35) rotate(12deg); }
+  100% { opacity: 0; transform: translateY(-110px) scale(0.25) rotate(-25deg); }
+}
+
+/* ── Speaking Indicator ── */
+.speaking-indicator {
+  position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+  background: var(--bg-mid); backdrop-filter: blur(16px);
+  border: 1px solid var(--neon-lavender);
+  border-radius: 50px;
+  padding: 10px 24px;
+  box-shadow: 0 0 30px var(--neon-lavender-glow);
+  display: none; align-items: center; gap: 8px; z-index: 150;
+  font-family: 'Quicksand', sans-serif; font-weight: 700; color: var(--text-bright);
+  animation: popIn 0.3s var(--transition-bounce);
+}
+.speaking-indicator.active { display: flex; }
+.speaking-indicator .pulse-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--neon-pink);
+  box-shadow: 0 0 8px var(--neon-pink-glow);
+  animation: dotPulse 0.6s ease-in-out infinite;
+}
+@keyframes dotPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.7); opacity: 0.45; }
+}
+
+/* ============================================
+   Responsive Design — 4-Tier Breakpoint System
+   ============================================ */
+
+/* ——— Tier 1: Small Phones (<400px) ——— */
+@media (max-width: 399px) {
+  .app-container { padding: 12px 10px 90px; }
+  .app-header { padding: 18px 0 10px; }
+  .app-header .sun-icon { font-size: 36px; }
+  .app-header h1 { font-size: 1.6rem; }
+  .app-header .subtitle { font-size: 0.82rem; }
+  .progress-strip { gap: 5px; padding: 8px 12px; border-radius: 40px; margin-bottom: 16px; }
+  .progress-item { font-size: 0.78rem; gap: 3px; }
+  .progress-item .pi-icon { font-size: 0.85rem; }
+
+  /* Home */
+  .home-modules { grid-template-columns: 1fr; gap: 14px; }
+  .module-card { padding: 22px 16px 20px; border-radius: var(--radius-lg); }
+  .module-card .card-icon { font-size: 44px; margin-bottom: 6px; }
+  .module-card h2 { font-size: 1.15rem; }
+  .module-card p { font-size: 0.78rem; }
+  .module-card .card-badge { font-size: 0.7rem; padding: 5px 14px; }
+
+  /* Back button */
+  .back-btn { padding: 8px 16px; font-size: 0.82rem; margin-bottom: 14px; }
+
+  /* Section titles */
+  .section-title { font-size: 1.2rem; }
+  .section-sub { font-size: 0.75rem; margin-bottom: 12px; }
+
+  /* Alphabet */
+  .alphabet-grid { grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .letter-card { padding: 10px 3px 7px; border-radius: var(--radius-sm); border-width: 2px; }
+  .letter-card .letter-big { font-size: 1.4rem; }
+  .letter-card .letter-small { font-size: 0.65rem; }
+  .letter-card .letter-emoji { font-size: 1.1rem; }
+  .letter-card .letter-word { font-size: 0.58rem; }
+  .letter-card.learned::after { font-size: 11px; top: -6px; right: -6px; }
+
+  /* Letter detail modal */
+  .letter-detail-card { padding: 26px 18px; max-width: 280px; }
+  .letter-detail-card .detail-letter { font-size: 3.2rem; }
+  .letter-detail-card .detail-emoji { font-size: 2.4rem; }
+  .letter-detail-card .detail-word { font-size: 1.3rem; }
+  .letter-detail-card .sound-btn { padding: 10px 22px; font-size: 0.9rem; }
+
+  /* Vocabulary */
+  .vocab-tabs-scroll { gap: 6px; padding: 2px 0 6px; }
+  .vocab-tab { padding: 7px 12px; font-size: 0.75rem; }
+  .vocab-info-bar { margin-bottom: 12px; }
+  .vocab-info-bar .info-badge { font-size: 0.72rem; padding: 4px 10px; }
+  .vocab-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .vocab-card { padding: 14px 6px 12px; border-radius: var(--radius-md); }
+  .vocab-card .vocab-emoji { font-size: 1.8rem; margin-bottom: 4px; }
+  .vocab-card .vocab-word { font-size: 0.85rem; }
+  .vocab-card .vocab-chinese { font-size: 0.65rem; }
+  .vocab-card.color-card .color-swatch { width: 38px; height: 38px; }
+  .vocab-card.number-card .number-dots { gap: 2px; min-height: 18px; }
+  .number-dot { width: 7px; height: 7px; }
+
+  /* Conversations */
+  .convo-scene { padding: 16px 14px; }
+  .convo-scene .scene-title { font-size: 0.88rem; }
+  .convo-bubble { padding: 8px 12px; font-size: 0.85rem; max-width: 92%; gap: 6px; }
+  .convo-bubble .bubble-emoji { font-size: 1.1rem; }
+
+  .speaking-indicator { bottom: 20px; padding: 8px 16px; font-size: 0.82rem; }
+}
+
+/* ——— Tier 2: Standard Phones (400px - 640px) ——— */
+@media (min-width: 400px) and (max-width: 640px) {
+  .app-container { padding: 16px 14px 90px; }
+  .app-header { padding: 22px 0 12px; }
+  .app-header .sun-icon { font-size: 44px; }
+  .app-header h1 { font-size: 2rem; }
+  .app-header .subtitle { font-size: 0.9rem; }
+  .progress-strip { gap: 10px; padding: 10px 16px; margin-bottom: 20px; }
+  .progress-item { font-size: 0.88rem; }
+
+  /* Home */
+  .home-modules { grid-template-columns: 1fr; gap: 16px; }
+  .module-card { padding: 26px 18px 22px; }
+  .module-card .card-icon { font-size: 50px; }
+  .module-card h2 { font-size: 1.3rem; }
+  .module-card p { font-size: 0.85rem; }
+
+  /* Back button */
+  .back-btn { padding: 9px 18px; font-size: 0.88rem; margin-bottom: 16px; }
+
+  /* Section titles */
+  .section-title { font-size: 1.35rem; }
+  .section-sub { font-size: 0.8rem; }
+
+  /* Alphabet */
+  .alphabet-grid { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px; }
+  .letter-card { padding: 12px 5px 9px; }
+  .letter-card .letter-big { font-size: 1.8rem; }
+  .letter-card .letter-small { font-size: 0.72rem; }
+  .letter-card .letter-emoji { font-size: 1.3rem; }
+  .letter-card .letter-word { font-size: 0.62rem; }
+
+  /* Letter detail */
+  .letter-detail-card { padding: 32px 22px; }
+  .letter-detail-card .detail-letter { font-size: 4rem; }
+  .letter-detail-card .detail-emoji { font-size: 2.8rem; }
+  .letter-detail-card .detail-word { font-size: 1.5rem; }
+
+  /* Vocabulary */
+  .vocab-tabs-scroll { gap: 7px; }
+  .vocab-tab { padding: 8px 14px; font-size: 0.8rem; }
+  .vocab-grid { grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 10px; }
+  .vocab-card { padding: 18px 8px 14px; }
+  .vocab-card .vocab-emoji { font-size: 2.2rem; }
+  .vocab-card .vocab-word { font-size: 1rem; }
+  .vocab-card .vocab-chinese { font-size: 0.72rem; }
+  .vocab-card.color-card .color-swatch { width: 44px; height: 44px; }
+
+  /* Conversations */
+  .convo-scene { padding: 18px 16px; }
+  .convo-bubble { font-size: 0.92rem; max-width: 90%; }
+}
+
+/* ——— Tier 3: Tablets Portrait (641px - 900px) ——— */
+@media (min-width: 641px) and (max-width: 900px) {
+  .app-container { padding: 24px 24px 100px; max-width: 100%; }
+  .app-header { padding: 28px 0 16px; }
+
+  /* Home: 2 columns */
+  .home-modules { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .module-card { padding: 32px 24px 28px; }
+  .module-card .card-icon { font-size: 56px; }
+  .module-card h2 { font-size: 1.4rem; }
+  .module-card p { font-size: 0.9rem; }
+
+  /* Alphabet: 7 or 8 columns */
+  .alphabet-grid { grid-template-columns: repeat(7, 1fr); gap: 10px; }
+  .letter-card { padding: 14px 6px 10px; }
+  .letter-card .letter-big { font-size: 2.2rem; }
+  .letter-card .letter-emoji { font-size: 1.4rem; }
+
+  /* Vocabulary: 3-4 columns */
+  .vocab-tabs-wrapper { max-width: 100%; }
+  .vocab-tabs-scroll { justify-content: center; flex-wrap: wrap; }
+  .vocab-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 14px; }
+  .vocab-card { padding: 22px 10px 16px; }
+  .vocab-card .vocab-emoji { font-size: 2.5rem; }
+  .vocab-card .vocab-word { font-size: 1.1rem; }
+
+  /* Conversations: more breathing room */
+  .convo-scene { padding: 24px 22px; }
+  .convo-list { gap: 16px; }
+
+  /* Letter detail */
+  .letter-detail-card { max-width: 360px; padding: 38px 32px; }
+  .letter-detail-card .detail-letter { font-size: 5rem; }
+}
+
+/* ——— Tier 4: Tablets Landscape + Small Desktop (901px - 1200px) ——— */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .app-container { padding: 24px 32px 100px; max-width: 100%; }
+
+  /* Home: 3 columns with more flair */
+  .home-modules { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .module-card { padding: 34px 26px 30px; }
+  .module-card .card-icon { font-size: 64px; }
+  .module-card h2 { font-size: 1.5rem; }
+
+  /* Alphabet: 8 columns */
+  .alphabet-grid { grid-template-columns: repeat(8, 1fr); gap: 12px; }
+  .letter-card .letter-big { font-size: 2.5rem; }
+
+  /* Vocabulary: up to 5 columns */
+  .vocab-grid { grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 16px; }
+  .vocab-card .vocab-emoji { font-size: 2.8rem; }
+
+  /* Conversations: wider layout */
+  .convo-scene { padding: 24px 24px; }
+  .convo-scene .scene-title { font-size: 1.15rem; }
+
+}
+
+/* ── Hover: pointer devices only ── */
+@media (hover: hover) {
+  .module-card:hover { background: var(--bg-card-hover); border-color: rgba(200,170,255,0.45); transform: translateY(-6px); }
+  .module-card:hover .card-icon { transform: scale(1.12) rotate(-4deg); }
+  .letter-card:hover { background: var(--bg-card-hover); border-color: rgba(200,170,255,0.4); transform: translateY(-4px) scale(1.05); }
+  .vocab-card:hover { background: var(--bg-card-hover); border-color: rgba(200,170,255,0.4); transform: translateY(-4px) scale(1.04); }
+  .convo-scene:hover { background: var(--bg-card-hover); border-color: rgba(200,170,255,0.4); transform: translateX(4px); }
+  .back-btn:hover { background: var(--bg-card-hover); border-color: rgba(200,170,255,0.4); transform: translateX(-4px); }
+  .letter-detail-card .sound-btn:hover { transform: scale(1.06); }
+}
+@media (hover: none) {
+  .module-card:active { transform: scale(0.96); }
+  .letter-card:active { transform: scale(0.88); }
+  .vocab-card:active { transform: scale(0.92); }
+  .back-btn:active { transform: scale(0.94); }
+}
+
+/* ——— Universal: Notch / safe-area phones ——— */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .app-container { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+  .speaking-indicator { bottom: calc(30px + env(safe-area-inset-bottom)); }
+}
+
+/* ——— Universal: Dark mode hint (not enforcing, just softening) ——— */
+@media (prefers-color-scheme: dark) {
+  .module-card, .letter-card, .vocab-card, .convo-scene,
+  .letter-detail-card, .speaking-indicator {
+    /* Keep light cards — English learning is better with bright colors */
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating Particles -->
+<div class="particle"></div><div class="particle"></div><div class="particle"></div>
+<div class="particle"></div><div class="particle"></div><div class="particle"></div>
+<div class="particle"></div><div class="particle"></div><div class="particle"></div>
+<div class="particle"></div>
+
+<!-- Reward Container -->
+<div id="rewardContainer"></div>
+
+<!-- Speaking Indicator -->
+<div class="speaking-indicator" id="speakingIndicator">
+  <div class="pulse-dot"></div>
+  <span>🔊 正在发音...</span>
+</div>
+
+<!-- Letter Detail Modal -->
+<div class="letter-detail" id="letterDetail">
+  <div class="letter-detail-card">
+    <span class="detail-letter" id="detailLetter"></span>
+    <span class="detail-emoji" id="detailEmoji"></span>
+    <span class="detail-word" id="detailWord"></span>
+    <button class="sound-btn" onclick="event.stopPropagation(); speakDetail()">🔊 再听一次</button>
+    <button class="close-detail" onclick="closeLetterDetail()">✕ 关闭</button>
+  </div>
+</div>
+
+<!-- ========== APP ========== -->
+<div class="app-container" id="appContainer">
+
+  <header class="app-header">
+    <span class="sun-icon">☀️</span>
+    <h1>英语启蒙乐园</h1>
+    <p class="subtitle">和小太阳一起度过快乐暑假！🌴</p>
+  </header>
+
+  <!-- Progress -->
+  <div class="progress-strip">
+    <div class="progress-item"><span class="pi-icon">⭐</span><span class="pi-value" id="starVal">0</span> 星星</div>
+    <div class="progress-item"><span class="pi-icon">🔤</span><span class="pi-value" id="letterVal">0</span>/26 字母</div>
+    <div class="progress-item"><span class="pi-icon">📝</span><span class="pi-value" id="wordVal">0</span> 词汇</div>
+  </div>
+
+  <!-- HOME VIEW -->
+  <div class="view active fade-in" id="homeView">
+    <div class="home-modules">
+      <div class="module-card card-alphabet" onclick="showView('alphabet')">
+        <div class="card-top-stripe"></div>
+        <span class="card-icon">🔤</span>
+        <h2>字母花园</h2>
+        <p>认识 26 个英文字母<br>点击卡片听发音，看图学单词</p>
+        <span class="card-badge" id="alphabetBadge">0 / 26</span>
+      </div>
+      <div class="module-card card-vocab" onclick="showView('vocabulary')">
+        <div class="card-top-stripe"></div>
+        <span class="card-icon">🎨</span>
+        <h2>词汇宝库</h2>
+        <p>12 大主题 · 120+ 基础词汇<br>颜色数字动物水果食物身体…</p>
+        <span class="card-badge" id="vocabBadge">120+ 单词</span>
+      </div>
+      <div class="module-card card-convo" onclick="showView('conversation')">
+        <div class="card-top-stripe"></div>
+        <span class="card-icon">💬</span>
+        <h2>对话小屋</h2>
+        <p>学最基础的日常对话<br>10大场景 · 50+组对话</p>
+        <span class="card-badge">50+ 对话</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALPHABET VIEW -->
+  <div class="view" id="alphabetView">
+    <button class="back-btn" onclick="showView('home')">🏠 回到首页</button>
+    <p class="section-title">🔤 字母花园</p>
+    <p class="section-sub">点击字母卡片，听发音学单词～</p>
+    <div class="alphabet-grid" id="alphabetGrid"></div>
+  </div>
+
+  <!-- VOCABULARY VIEW -->
+  <div class="view" id="vocabularyView">
+    <button class="back-btn" onclick="showView('home')">🏠 回到首页</button>
+    <p class="section-title">🎨 词汇宝库</p>
+    <p class="section-sub">12 大主题，点击卡片听发音～</p>
+    <div class="vocab-info-bar">
+      <span class="info-badge" id="vocabCatInfo">📦 10 个单词</span>
+    </div>
+    <div class="vocab-tabs-wrapper">
+      <div class="vocab-tabs-scroll" id="vocabTabs"></div>
+    </div>
+    <div class="vocab-grid" id="vocabGrid"></div>
+  </div>
+
+  <!-- CONVERSATION VIEW -->
+  <div class="view" id="conversationView">
+    <button class="back-btn" onclick="showView('home')">🏠 回到首页</button>
+    <p class="section-title">💬 对话小屋</p>
+    <p class="section-sub">10大场景 · 50+组对话，点击卡片听完整朗读～</p>
+    <div class="vocab-info-bar">
+      <span class="info-badge" id="convoCatInfo">👋 6 组对话</span>
+    </div>
+    <div class="vocab-tabs-wrapper">
+      <div class="vocab-tabs-scroll" id="convoTabs"></div>
+    </div>
+    <div class="convo-list" id="convoList"></div>
+  </div></div>
+
+<script>
+/* ============================================
+   DATA — Alphabet
+   ============================================ */
+const alphabetData = [
+  { letter:'A', word:'Apple', emoji:'🍎' },{ letter:'B', word:'Ball', emoji:'⚽' },
+  { letter:'C', word:'Cat', emoji:'🐱' },{ letter:'D', word:'Dog', emoji:'🐶' },
+  { letter:'E', word:'Egg', emoji:'🥚' },{ letter:'F', word:'Fish', emoji:'🐟' },
+  { letter:'G', word:'Goat', emoji:'🐐' },{ letter:'H', word:'Hat', emoji:'🎩' },
+  { letter:'I', word:'Ice cream', emoji:'🍦' },{ letter:'J', word:'Juice', emoji:'🧃' },
+  { letter:'K', word:'Kite', emoji:'🪁' },{ letter:'L', word:'Lion', emoji:'🦁' },
+  { letter:'M', word:'Moon', emoji:'🌙' },{ letter:'N', word:'Nose', emoji:'👃' },
+  { letter:'O', word:'Orange', emoji:'🍊' },{ letter:'P', word:'Pig', emoji:'🐷' },
+  { letter:'Q', word:'Queen', emoji:'👑' },{ letter:'R', word:'Rabbit', emoji:'🐰' },
+  { letter:'S', word:'Sun', emoji:'☀️' },{ letter:'T', word:'Tree', emoji:'🌳' },
+  { letter:'U', word:'Umbrella', emoji:'☂️' },{ letter:'V', word:'Van', emoji:'🚐' },
+  { letter:'W', word:'Water', emoji:'💧' },{ letter:'X', word:'Fox', emoji:'🦊' },
+  { letter:'Y', word:'Yellow', emoji:'💛' },{ letter:'Z', word:'Zebra', emoji:'🦓' }
+];
+
+/* ============================================
+   DATA — Vocabulary (12 categories)
+   ============================================ */
+const vocabCategories = [
+  {
+    id: 'colors', icon: '🎨', label: '颜色',
+    type: 'color',
+    words: [
+      { en:'Red', zh:'红色', color:'#FF5252' },{ en:'Blue', zh:'蓝色', color:'#448AFF' },
+      { en:'Green', zh:'绿色', color:'#4CAF50' },{ en:'Yellow', zh:'黄色', color:'#FFD600' },
+      { en:'Orange', zh:'橙色', color:'#FF9800' },{ en:'Purple', zh:'紫色', color:'#9C27B0' },
+      { en:'Pink', zh:'粉色', color:'#E91E63' },{ en:'Brown', zh:'棕色', color:'#795548' },
+      { en:'Black', zh:'黑色', color:'#212121' },{ en:'White', zh:'白色', color:'#FAFAFA' },
+      { en:'Gray', zh:'灰色', color:'#9E9E9E' },{ en:'Gold', zh:'金色', color:'#FFC107' }
+    ]
+  },
+  {
+    id: 'numbers', icon: '🔢', label: '数字',
+    type: 'number',
+    words: [
+      { en:'One', zh:'一', count:1 },{ en:'Two', zh:'二', count:2 },
+      { en:'Three', zh:'三', count:3 },{ en:'Four', zh:'四', count:4 },
+      { en:'Five', zh:'五', count:5 },{ en:'Six', zh:'六', count:6 },
+      { en:'Seven', zh:'七', count:7 },{ en:'Eight', zh:'八', count:8 },
+      { en:'Nine', zh:'九', count:9 },{ en:'Ten', zh:'十', count:10 },
+      { en:'Eleven', zh:'十一', count:11 },{ en:'Twelve', zh:'十二', count:12 },
+      { en:'Thirteen', zh:'十三', count:13 },{ en:'Fourteen', zh:'十四', count:14 },
+      { en:'Fifteen', zh:'十五', count:15 },{ en:'Sixteen', zh:'十六', count:16 },
+      { en:'Seventeen', zh:'十七', count:17 },{ en:'Eighteen', zh:'十八', count:18 },
+      { en:'Nineteen', zh:'十九', count:19 },{ en:'Twenty', zh:'二十', count:20 }
+    ]
+  },
+  {
+    id: 'animals', icon: '🐾', label: '动物',
+    type: 'emoji',
+    words: [
+      { en:'Cat', zh:'猫', emoji:'🐱' },{ en:'Dog', zh:'狗', emoji:'🐶' },
+      { en:'Fish', zh:'鱼', emoji:'🐟' },{ en:'Bird', zh:'鸟', emoji:'🐦' },
+      { en:'Rabbit', zh:'兔子', emoji:'🐰' },{ en:'Elephant', zh:'大象', emoji:'🐘' },
+      { en:'Lion', zh:'狮子', emoji:'🦁' },{ en:'Tiger', zh:'老虎', emoji:'🐯' },
+      { en:'Monkey', zh:'猴子', emoji:'🐵' },{ en:'Bear', zh:'熊', emoji:'🐻' },
+      { en:'Duck', zh:'鸭子', emoji:'🦆' },{ en:'Pig', zh:'猪', emoji:'🐷' },
+      { en:'Cow', zh:'牛', emoji:'🐮' },{ en:'Frog', zh:'青蛙', emoji:'🐸' },
+      { en:'Horse', zh:'马', emoji:'🐴' },{ en:'Sheep', zh:'羊', emoji:'🐑' }
+    ]
+  },
+  {
+    id: 'fruits', icon: '🍎', label: '水果',
+    type: 'emoji',
+    words: [
+      { en:'Apple', zh:'苹果', emoji:'🍎' },{ en:'Banana', zh:'香蕉', emoji:'🍌' },
+      { en:'Orange', zh:'橙子', emoji:'🍊' },{ en:'Grape', zh:'葡萄', emoji:'🍇' },
+      { en:'Watermelon', zh:'西瓜', emoji:'🍉' },{ en:'Strawberry', zh:'草莓', emoji:'🍓' },
+      { en:'Peach', zh:'桃子', emoji:'🍑' },{ en:'Pear', zh:'梨', emoji:'🍐' },
+      { en:'Mango', zh:'芒果', emoji:'🥭' },{ en:'Cherry', zh:'樱桃', emoji:'🍒' },
+      { en:'Pineapple', zh:'菠萝', emoji:'🍍' },{ en:'Lemon', zh:'柠檬', emoji:'🍋' }
+    ]
+  },
+  {
+    id: 'food', icon: '🍕', label: '食物',
+    type: 'emoji',
+    words: [
+      { en:'Bread', zh:'面包', emoji:'🍞' },{ en:'Rice', zh:'米饭', emoji:'🍚' },
+      { en:'Egg', zh:'鸡蛋', emoji:'🥚' },{ en:'Milk', zh:'牛奶', emoji:'🥛' },
+      { en:'Water', zh:'水', emoji:'💧' },{ en:'Juice', zh:'果汁', emoji:'🧃' },
+      { en:'Cake', zh:'蛋糕', emoji:'🎂' },{ en:'Cookie', zh:'饼干', emoji:'🍪' },
+      { en:'Noodle', zh:'面条', emoji:'🍜' },{ en:'Candy', zh:'糖果', emoji:'🍬' },
+      { en:'Pizza', zh:'披萨', emoji:'🍕' },{ en:'Ice cream', zh:'冰淇淋', emoji:'🍦' }
+    ]
+  },
+  {
+    id: 'family', icon: '👨‍👩‍👧', label: '家庭',
+    type: 'emoji',
+    words: [
+      { en:'Mom', zh:'妈妈', emoji:'👩' },{ en:'Dad', zh:'爸爸', emoji:'👨' },
+      { en:'Sister', zh:'姐姐/妹妹', emoji:'👧' },{ en:'Brother', zh:'哥哥/弟弟', emoji:'👦' },
+      { en:'Grandma', zh:'奶奶/外婆', emoji:'👵' },{ en:'Grandpa', zh:'爷爷/外公', emoji:'👴' },
+      { en:'Baby', zh:'宝宝', emoji:'👶' },{ en:'Family', zh:'家庭', emoji:'👨‍👩‍👧‍👦' }
+    ]
+  },
+  {
+    id: 'body', icon: '👀', label: '身体',
+    type: 'emoji',
+    words: [
+      { en:'Head', zh:'头', emoji:'🗣️' },{ en:'Eye', zh:'眼睛', emoji:'👁️' },
+      { en:'Ear', zh:'耳朵', emoji:'👂' },{ en:'Nose', zh:'鼻子', emoji:'👃' },
+      { en:'Mouth', zh:'嘴巴', emoji:'👄' },{ en:'Hand', zh:'手', emoji:'✋' },
+      { en:'Foot', zh:'脚', emoji:'🦶' },{ en:'Arm', zh:'手臂', emoji:'💪' },
+      { en:'Leg', zh:'腿', emoji:'🦵' },{ en:'Hair', zh:'头发', emoji:'💇' }
+    ]
+  },
+  {
+    id: 'school', icon: '✏️', label: '文具',
+    type: 'emoji',
+    words: [
+      { en:'Book', zh:'书', emoji:'📖' },{ en:'Pen', zh:'钢笔', emoji:'🖊️' },
+      { en:'Pencil', zh:'铅笔', emoji:'✏️' },{ en:'Bag', zh:'书包', emoji:'🎒' },
+      { en:'Ruler', zh:'尺子', emoji:'📏' },{ en:'Eraser', zh:'橡皮', emoji:'🧹' },
+      { en:'Scissors', zh:'剪刀', emoji:'✂️' },{ en:'Paper', zh:'纸', emoji:'📄' },
+      { en:'Desk', zh:'课桌', emoji:'🪑' },{ en:'Chair', zh:'椅子', emoji:'💺' }
+    ]
+  },
+  {
+    id: 'weather', icon: '⛅', label: '天气',
+    type: 'emoji',
+    words: [
+      { en:'Sun', zh:'太阳', emoji:'☀️' },{ en:'Rain', zh:'雨', emoji:'🌧️' },
+      { en:'Cloud', zh:'云', emoji:'☁️' },{ en:'Wind', zh:'风', emoji:'💨' },
+      { en:'Snow', zh:'雪', emoji:'❄️' },{ en:'Rainbow', zh:'彩虹', emoji:'🌈' },
+      { en:'Flower', zh:'花', emoji:'🌸' },{ en:'Tree', zh:'树', emoji:'🌳' },
+      { en:'Moon', zh:'月亮', emoji:'🌙' },{ en:'Star', zh:'星星', emoji:'⭐' }
+    ]
+  },
+  {
+    id: 'clothes', icon: '👕', label: '衣物',
+    type: 'emoji',
+    words: [
+      { en:'Shirt', zh:'衬衫', emoji:'👔' },{ en:'Pants', zh:'裤子', emoji:'👖' },
+      { en:'Shoes', zh:'鞋子', emoji:'👟' },{ en:'Hat', zh:'帽子', emoji:'🧢' },
+      { en:'Socks', zh:'袜子', emoji:'🧦' },{ en:'Dress', zh:'连衣裙', emoji:'👗' },
+      { en:'Jacket', zh:'夹克', emoji:'🧥' },{ en:'Skirt', zh:'短裙', emoji:'👚' }
+    ]
+  },
+  {
+    id: 'shapes', icon: '🔷', label: '形状',
+    type: 'shape',
+    words: [
+      { en:'Circle', zh:'圆形', svg:'circle' },{ en:'Square', zh:'正方形', svg:'square' },
+      { en:'Triangle', zh:'三角形', svg:'triangle' },{ en:'Heart', zh:'心形', svg:'heart' },
+      { en:'Star', zh:'星形', svg:'star5' },{ en:'Rectangle', zh:'长方形', svg:'rect' },
+      { en:'Oval', zh:'椭圆形', svg:'oval' },{ en:'Diamond', zh:'菱形', svg:'diamond' }
+    ]
+  },
+  {
+    id: 'feelings', icon: '😊', label: '心情',
+    type: 'emoji',
+    words: [
+      { en:'Happy', zh:'开心', emoji:'😊' },{ en:'Sad', zh:'难过', emoji:'😢' },
+      { en:'Angry', zh:'生气', emoji:'😠' },{ en:'Tired', zh:'累了', emoji:'😴' },
+      { en:'Hungry', zh:'饿了', emoji:'😋' },{ en:'Thirsty', zh:'渴了', emoji:'🥤' },
+      { en:'Scared', zh:'害怕', emoji:'😨' },{ en:'Excited', zh:'兴奋', emoji:'🤩' },
+      { en:'Silly', zh:'傻傻的', emoji:'😜' }
+    ]
+  }
+];
+
+/* ============================================
+   DATA — Conversations (10 categories, 50+ scenes)
+   ============================================ */
+const convoCategories = [
+  {
+    id: 'greetings', icon: '👋', label: '打招呼',
+    scenes: [
+      { title:'你好！Hello!', bubbles:[
+        { side:'left', emoji:'👧', text:'Hello!', chinese:'你好！' },
+        { side:'right', emoji:'👦', text:'Hi!', chinese:'嗨！' }
+      ]},
+      { title:'早上好 Good morning', bubbles:[
+        { side:'left', emoji:'👩', text:'Good morning!', chinese:'早上好！' },
+        { side:'right', emoji:'👦', text:'Good morning, Mom!', chinese:'早上好，妈妈！' }
+      ]},
+      { title:'下午好 Good afternoon', bubbles:[
+        { side:'left', emoji:'👧', text:'Good afternoon!', chinese:'下午好！' },
+        { side:'right', emoji:'👦', text:'Good afternoon!', chinese:'下午好！' }
+      ]},
+      { title:'晚上好 Good evening', bubbles:[
+        { side:'left', emoji:'👧', text:'Good evening!', chinese:'晚上好！' },
+        { side:'right', emoji:'👦', text:'Good evening!', chinese:'晚上好！' }
+      ]},
+      { title:'你好吗？How are you?', bubbles:[
+        { side:'left', emoji:'👧', text:'How are you?', chinese:'你好吗？' },
+        { side:'right', emoji:'👦', text:"I'm fine, thank you!", chinese:'我很好，谢谢！' }
+      ]},
+      { title:'很高兴认识你 Nice to meet you', bubbles:[
+        { side:'left', emoji:'👧', text:'Nice to meet you!', chinese:'很高兴认识你！' },
+        { side:'right', emoji:'👦', text:'Nice to meet you, too!', chinese:'我也很高兴认识你！' }
+      ]}
+    ]
+  },
+  {
+    id: 'aboutme', icon: '🙋', label: '认识你我',
+    scenes: [
+      { title:'你叫什么？Name', bubbles:[
+        { side:'left', emoji:'👧', text:"What's your name?", chinese:'你叫什么名字？' },
+        { side:'right', emoji:'👦', text:'My name is Tom.', chinese:'我叫汤姆。' }
+      ]},
+      { title:'你几岁？Age', bubbles:[
+        { side:'left', emoji:'👧', text:'How old are you?', chinese:'你几岁了？' },
+        { side:'right', emoji:'👦', text:'I am seven years old.', chinese:'我七岁了。' }
+      ]},
+      { title:'你是男孩女孩？Boy or girl', bubbles:[
+        { side:'left', emoji:'👧', text:'Are you a boy or a girl?', chinese:'你是男孩还是女孩？' },
+        { side:'right', emoji:'👦', text:'I am a boy.', chinese:'我是男孩。' }
+      ]},
+      { title:'你从哪里来？Where from', bubbles:[
+        { side:'left', emoji:'👧', text:'Where are you from?', chinese:'你从哪里来？' },
+        { side:'right', emoji:'👦', text:'I am from China.', chinese:'我来自中国。' }
+      ]},
+      { title:'你住在哪里？Live', bubbles:[
+        { side:'left', emoji:'👧', text:'Where do you live?', chinese:'你住在哪里？' },
+        { side:'right', emoji:'👦', text:'I live in Beijing.', chinese:'我住在北京。' }
+      ]},
+      { title:'你的好朋友 Best friend', bubbles:[
+        { side:'left', emoji:'👧', text:'Who is your best friend?', chinese:'你最好的朋友是谁？' },
+        { side:'right', emoji:'👦', text:'My best friend is Lily.', chinese:'我最好的朋友是莉莉。' }
+      ]}
+    ]
+  },
+  {
+    id: 'family', icon: '👨‍👩‍👧', label: '我的家庭',
+    scenes: [
+      { title:'这是我的妈妈 This is my mom', bubbles:[
+        { side:'left', emoji:'👧', text:'Who is she?', chinese:'她是谁？' },
+        { side:'right', emoji:'👦', text:'She is my mom.', chinese:'她是我妈妈。' }
+      ]},
+      { title:'我的爸爸 My dad', bubbles:[
+        { side:'left', emoji:'👧', text:'Is he your dad?', chinese:'他是你爸爸吗？' },
+        { side:'right', emoji:'👦', text:'Yes, he is my dad.', chinese:'是的，他是我爸爸。' }
+      ]},
+      { title:'兄弟姐妹 Brothers & sisters', bubbles:[
+        { side:'left', emoji:'👧', text:'Do you have a sister?', chinese:'你有姐姐/妹妹吗？' },
+        { side:'right', emoji:'👦', text:'Yes, I have a little sister.', chinese:'是的，我有一个妹妹。' }
+      ]},
+      { title:'我爱我家 I love my family', bubbles:[
+        { side:'left', emoji:'👧', text:'I love my mom and dad.', chinese:'我爱我的妈妈和爸爸。' },
+        { side:'right', emoji:'👦', text:'I love my family too!', chinese:'我也爱我的家！' }
+      ]},
+      { title:'爷爷奶奶 Grandparents', bubbles:[
+        { side:'left', emoji:'👧', text:'My grandpa is kind.', chinese:'我的爷爷很慈祥。' },
+        { side:'right', emoji:'👦', text:'My grandma is nice too!', chinese:'我的奶奶也很好！' }
+      ]}
+    ]
+  },
+  {
+    id: 'school', icon: '🏫', label: '在学校',
+    scenes: [
+      { title:'去上学 Go to school', bubbles:[
+        { side:'left', emoji:'👩', text:"Let's go to school!", chinese:'我们去上学吧！' },
+        { side:'right', emoji:'👦', text:'Okay! I am ready.', chinese:'好的！我准备好了。' }
+      ]},
+      { title:'在教室 In the classroom', bubbles:[
+        { side:'left', emoji:'👧', text:'Where is my book?', chinese:'我的书在哪里？' },
+        { side:'right', emoji:'👦', text:'It is on the desk.', chinese:'在课桌上。' }
+      ]},
+      { title:'我的老师 My teacher', bubbles:[
+        { side:'left', emoji:'👧', text:'Who is your teacher?', chinese:'你的老师是谁？' },
+        { side:'right', emoji:'👦', text:'My teacher is Miss Wang.', chinese:'我的老师是王老师。' }
+      ]},
+      { title:'我喜欢上学 I like school', bubbles:[
+        { side:'left', emoji:'👧', text:'Do you like school?', chinese:'你喜欢上学吗？' },
+        { side:'right', emoji:'👦', text:'Yes! I like my school.', chinese:'喜欢！我喜欢我的学校。' }
+      ]},
+      { title:'放学了 School is over', bubbles:[
+        { side:'left', emoji:'👧', text:'School is over!', chinese:'放学了！' },
+        { side:'right', emoji:'👦', text:"Let's go home!", chinese:'我们回家吧！' }
+      ]},
+      { title:'做作业 Homework', bubbles:[
+        { side:'left', emoji:'👩', text:'Do your homework.', chinese:'做你的作业。' },
+        { side:'right', emoji:'👦', text:'Okay, Mom. I will do it now.', chinese:'好的妈妈，我现在就做。' }
+      ]}
+    ]
+  },
+  {
+    id: 'food', icon: '🍎', label: '食物饮料',
+    scenes: [
+      { title:'你饿了吗？Hungry', bubbles:[
+        { side:'left', emoji:'👩', text:'Are you hungry?', chinese:'你饿了吗？' },
+        { side:'right', emoji:'👦', text:'Yes, I am hungry!', chinese:'是的，我饿了！' }
+      ]},
+      { title:'我喜欢苹果 I like apples', bubbles:[
+        { side:'left', emoji:'👧', text:'Do you like apples?', chinese:'你喜欢苹果吗？' },
+        { side:'right', emoji:'👦', text:'Yes! I like apples.', chinese:'喜欢！我喜欢苹果。' }
+      ]},
+      { title:'你渴了吗？Thirsty', bubbles:[
+        { side:'left', emoji:'👩', text:'Are you thirsty?', chinese:'你渴了吗？' },
+        { side:'right', emoji:'👦', text:'Yes. I want some water.', chinese:'是的。我想喝点水。' }
+      ]},
+      { title:'喝牛奶 Drink milk', bubbles:[
+        { side:'left', emoji:'👩', text:'Drink some milk.', chinese:'喝点牛奶吧。' },
+        { side:'right', emoji:'👦', text:'Thank you! I like milk.', chinese:'谢谢！我喜欢牛奶。' }
+      ]},
+      { title:'吃早饭 Breakfast', bubbles:[
+        { side:'left', emoji:'👩', text:'What do you want for breakfast?', chinese:'早饭想吃什么？' },
+        { side:'right', emoji:'👦', text:'I want bread and an egg.', chinese:'我想要面包和一个鸡蛋。' }
+      ]}
+    ]
+  },
+  {
+    id: 'animals', icon: '🐾', label: '可爱动物',
+    scenes: [
+      { title:'你喜欢狗吗？Dogs', bubbles:[
+        { side:'left', emoji:'👧', text:'Do you like dogs?', chinese:'你喜欢狗吗？' },
+        { side:'right', emoji:'👦', text:'Yes! Dogs are cute!', chinese:'喜欢！狗狗很可爱！' }
+      ]},
+      { title:'猫和狗 Cat and dog', bubbles:[
+        { side:'left', emoji:'👧', text:'I have a cat.', chinese:'我有一只猫。' },
+        { side:'right', emoji:'👦', text:'I have a dog. It is brown.', chinese:'我有一只狗。它是棕色的。' }
+      ]},
+      { title:'看！一只鸟 Look! A bird', bubbles:[
+        { side:'left', emoji:'👧', text:'Look! A little bird!', chinese:'看！一只小鸟！' },
+        { side:'right', emoji:'👦', text:'It is so beautiful!', chinese:'它好漂亮！' }
+      ]},
+      { title:'动物园 Zoo', bubbles:[
+        { side:'left', emoji:'👧', text:"Let's go to the zoo!", chinese:'我们去动物园吧！' },
+        { side:'right', emoji:'👦', text:'Great! I want to see the lion.', chinese:'太好了！我想看狮子。' }
+      ]},
+      { title:'小鱼 Fish', bubbles:[
+        { side:'left', emoji:'👧', text:'How many fish do you see?', chinese:'你看到几条鱼？' },
+        { side:'right', emoji:'👦', text:'I see three fish!', chinese:'我看到三条鱼！' }
+      ]}
+    ]
+  },
+  {
+    id: 'colors', icon: '🎨', label: '颜色数字',
+    scenes: [
+      { title:'这是什么颜色？What color', bubbles:[
+        { side:'left', emoji:'👧', text:'What color is this?', chinese:'这是什么颜色？' },
+        { side:'right', emoji:'👦', text:'It is red.', chinese:'这是红色。' }
+      ]},
+      { title:'你喜欢什么颜色？Favorite color', bubbles:[
+        { side:'left', emoji:'👧', text:'What color do you like?', chinese:'你喜欢什么颜色？' },
+        { side:'right', emoji:'👦', text:'I like blue.', chinese:'我喜欢蓝色。' }
+      ]},
+      { title:'数一数 Count', bubbles:[
+        { side:'left', emoji:'👧', text:'How many apples?', chinese:'有几个苹果？' },
+        { side:'right', emoji:'👦', text:'One, two, three! Three apples!', chinese:'一、二、三！三个苹果！' }
+      ]},
+      { title:'你的书包是什么颜色？Your bag', bubbles:[
+        { side:'left', emoji:'👧', text:'What color is your bag?', chinese:'你的书包是什么颜色？' },
+        { side:'right', emoji:'👦', text:'My bag is yellow.', chinese:'我的书包是黄色的。' }
+      ]},
+      { title:'你几岁了？How old', bubbles:[
+        { side:'left', emoji:'👧', text:'I am six. How old are you?', chinese:'我六岁。你几岁了？' },
+        { side:'right', emoji:'👦', text:'I am seven.', chinese:'我七岁了。' }
+      ]}
+    ]
+  },
+  {
+    id: 'weather', icon: '⛅', label: '天气季节',
+    scenes: [
+      { title:'今天天气怎样？Weather today', bubbles:[
+        { side:'left', emoji:'👧', text:'How is the weather today?', chinese:'今天天气怎么样？' },
+        { side:'right', emoji:'👦', text:'It is sunny!', chinese:'今天晴天！' }
+      ]},
+      { title:'下雨了 It is raining', bubbles:[
+        { side:'left', emoji:'👧', text:'Look! It is raining.', chinese:'看！下雨了。' },
+        { side:'right', emoji:'👦', text:'Take your umbrella!', chinese:'带上你的雨伞！' }
+      ]},
+      { title:'好热啊 So hot', bubbles:[
+        { side:'left', emoji:'👧', text:"It's so hot today!", chinese:'今天好热啊！' },
+        { side:'right', emoji:'👦', text:'Yes. I want ice cream!', chinese:'是啊。我想吃冰淇淋！' }
+      ]},
+      { title:'下雪了 It is snowing', bubbles:[
+        { side:'left', emoji:'👧', text:'Wow! It is snowing!', chinese:'哇！下雪了！' },
+        { side:'right', emoji:'👦', text:"Let's make a snowman!", chinese:'我们堆雪人吧！' }
+      ]},
+      { title:'彩虹 Rainbow', bubbles:[
+        { side:'left', emoji:'👧', text:'Look! A rainbow!', chinese:'看！一道彩虹！' },
+        { side:'right', emoji:'👦', text:'It has so many colors!', chinese:'它有好多颜色！' }
+      ]}
+    ]
+  },
+  {
+    id: 'feelings', icon: '😊', label: '我的感受',
+    scenes: [
+      { title:'我很开心 Happy', bubbles:[
+        { side:'left', emoji:'👧', text:'How do you feel?', chinese:'你感觉怎么样？' },
+        { side:'right', emoji:'👦', text:'I am happy!', chinese:'我很开心！' }
+      ]},
+      { title:'我很难过 Sad', bubbles:[
+        { side:'left', emoji:'👩', text:'Why are you sad?', chinese:'你为什么难过？' },
+        { side:'right', emoji:'👦', text:'I cannot find my toy.', chinese:'我找不到我的玩具了。' }
+      ]},
+      { title:'别哭 Don\'t cry', bubbles:[
+        { side:'left', emoji:'👩', text:"Don't cry. It's okay.", chinese:'别哭。没关系的。' },
+        { side:'right', emoji:'👦', text:'Okay. I feel better now.', chinese:'好的。我现在感觉好多了。' }
+      ]},
+      { title:'我累了 Tired', bubbles:[
+        { side:'left', emoji:'👩', text:'Are you tired?', chinese:'你累了吗？' },
+        { side:'right', emoji:'👦', text:'Yes. I want to sleep.', chinese:'是的。我想睡觉了。' }
+      ]},
+      { title:'你真棒 Great job', bubbles:[
+        { side:'left', emoji:'👩', text:'You did a great job!', chinese:'你做得真棒！' },
+        { side:'right', emoji:'👦', text:'Thank you! I am so excited!', chinese:'谢谢！我好兴奋！' }
+      ]}
+    ]
+  },
+  {
+    id: 'daily', icon: '🎒', label: '日常活动',
+    scenes: [
+      { title:'起床 Wake up', bubbles:[
+        { side:'left', emoji:'👩', text:'Wake up! Time for school!', chinese:'起床了！该上学了！' },
+        { side:'right', emoji:'👦', text:'Okay. Good morning, Mom!', chinese:'好的。早上好，妈妈！' }
+      ]},
+      { title:'刷牙 Brush teeth', bubbles:[
+        { side:'left', emoji:'👩', text:'Brush your teeth.', chinese:'刷牙吧。' },
+        { side:'right', emoji:'👦', text:'Yes. I brush my teeth every day.', chinese:'好的。我每天都刷牙。' }
+      ]},
+      { title:'晚安 Good night', bubbles:[
+        { side:'left', emoji:'👩', text:'Good night! Sweet dreams!', chinese:'晚安！做个好梦！' },
+        { side:'right', emoji:'👦', text:'Good night, Mom. I love you.', chinese:'晚安妈妈。我爱你。' }
+      ]},
+      { title:'再见 Goodbye', bubbles:[
+        { side:'left', emoji:'👧', text:'Goodbye! See you tomorrow!', chinese:'再见！明天见！' },
+        { side:'right', emoji:'👦', text:'Bye-bye! See you!', chinese:'拜拜！再见！' }
+      ]},
+      { title:'谢谢你 Thank you', bubbles:[
+        { side:'left', emoji:'👧', text:'Here is your pencil.', chinese:'给你铅笔。' },
+        { side:'right', emoji:'👦', text:'Thank you so much!', chinese:'太感谢你了！' }
+      ]},
+      { title:'对不起 Sorry', bubbles:[
+        { side:'left', emoji:'👦', text:'Oh! I am sorry!', chinese:'哦！对不起！' },
+        { side:'right', emoji:'👧', text:"That's okay. No problem.", chinese:'没关系。没问题。' }
+      ]}
+    ]
+  }
+];
+
+/* ============================================
+   STATE
+   ============================================ */
+let starCount = parseInt(localStorage.getItem('starCount') || '0');
+let learnedLetters = new Set(JSON.parse(localStorage.getItem('learnedLetters') || '[]'));
+let practicedWords = new Set(JSON.parse(localStorage.getItem('practicedWords') || '[]'));
+let currentVocabTab = 'colors';
+let currentConvoTab = 'greetings';
+let detailLetterData = null;
+let speechLock = false;
+
+/* ============================================
+   SVG Shape Helpers
+   ============================================ */
+function getShapeSVG(shape, color) {
+  color = color || '#9775FA';
+  const svgs = {
+    circle: `<svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="${color}" opacity="0.85"/></svg>`,
+    square: `<svg width="48" height="48" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="4" fill="${color}" opacity="0.85"/></svg>`,
+    triangle: `<svg width="48" height="48" viewBox="0 0 48 44"><polygon points="24,2 46,42 2,42" fill="${color}" opacity="0.85"/></svg>`,
+    heart: `<svg width="48" height="48" viewBox="0 0 48 44"><path d="M24 42 C12 30 0 22 0 14 C0 6 6 0 14 0 C19 0 23 4 24 7 C25 4 29 0 34 0 C42 0 48 6 48 14 C48 22 36 30 24 42Z" fill="${color}" opacity="0.85"/></svg>`,
+    star5: `<svg width="48" height="48" viewBox="0 0 48 46"><polygon points="24,2 30,18 47,18 33,29 38,45 24,35 10,45 15,29 1,18 18,18" fill="${color}" opacity="0.85"/></svg>`,
+    rect: `<svg width="48" height="38" viewBox="0 0 48 38"><rect x="2" y="2" width="44" height="34" rx="4" fill="${color}" opacity="0.85"/></svg>`,
+    oval: `<svg width="48" height="40" viewBox="0 0 48 40"><ellipse cx="24" cy="20" rx="22" ry="18" fill="${color}" opacity="0.85"/></svg>`,
+    diamond: `<svg width="48" height="48" viewBox="0 0 48 48"><polygon points="24,2 46,24 24,46 2,24" fill="${color}" opacity="0.85"/></svg>`
+  };
+  return svgs[shape] || svgs.circle;
+}
+
+const shapeColors = ['#FF6B6B','#4DABF7','#51CF66','#F06595','#FFD93D','#9775FA','#FF922B','#20C997'];
+
+/* ============================================
+   SPEECH
+   ============================================ */
+function speak(text, callback) {
+  if (!window.speechSynthesis) {
+    alert('您的浏览器不支持语音功能，请使用 Chrome 或 Edge 浏览器打开～');
+    return;
+  }
+  window.speechSynthesis.cancel();
+
+  const indicator = document.getElementById('speakingIndicator');
+  indicator.classList.add('active');
+
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = 0.6;     // 0.6x for young learners — slow and clear
+  u.pitch = 1.05;
+  u.volume = 1;
+
+  // Try to pick the best available en-US voice
+  const voices = window.speechSynthesis.getVoices();
+  if (voices.length > 0) {
+    // Priority: named en-US voices (best quality)
+    const preferred = voices.find(v => v.lang === 'en-US' && v.name.includes('Google'));
+    const fallback = voices.find(v => v.lang === 'en-US');
+    if (preferred) u.voice = preferred;
+    else if (fallback) u.voice = fallback;
+  }
+
+  u.onend = u.onerror = () => {
+    indicator.classList.remove('active');
+    speechLock = false;
+    if (callback) {
+      setTimeout(callback, 150); // Small gap between words
+    }
+  };
+
+  // Chrome/Safari on mobile sometimes needs this
+  speechLock = true;
+  setTimeout(() => window.speechSynthesis.speak(u), 60);
+}
+
+function speakLetter(letter, word) {
+  speak(letter, () => { setTimeout(() => speak(word), 350); });
+}
+
+/* ============================================
+   REWARD / STAR
+   ============================================ */
+function addStar(x, y) {
+  starCount++;
+  localStorage.setItem('starCount', starCount);
+  updateProgress();
+
+  const container = document.getElementById('rewardContainer');
+  const emojis = ['⭐','🌟','✨','💫','🎉'];
+  for (let i = 0; i < 6; i++) {
+    const span = document.createElement('span');
+    span.className = 'reward-burst';
+    span.textContent = emojis[i % emojis.length];
+    span.style.left = (x + (Math.random() - 0.5) * 70) + 'px';
+    span.style.top = (y + (Math.random() - 0.5) * 50) + 'px';
+    span.style.animationDelay = (i * 0.09) + 's';
+    container.appendChild(span);
+    setTimeout(() => span.remove(), 1100);
+  }
+}
+
+function markWordPracticed(word) {
+  if (!practicedWords.has(word)) {
+    practicedWords.add(word);
+    localStorage.setItem('practicedWords', JSON.stringify([...practicedWords]));
+    updateProgress();
+  }
+}
+
+/* ============================================
+   PROGRESS UPDATE
+   ============================================ */
+function updateProgress() {
+  document.getElementById('starVal').textContent = starCount;
+  document.getElementById('letterVal').textContent = learnedLetters.size;
+  document.getElementById('wordVal').textContent = practicedWords.size;
+  const badge = document.getElementById('alphabetBadge');
+  if (badge) badge.textContent = learnedLetters.size + ' / 26';
+  const vbadge = document.getElementById('vocabBadge');
+  if (vbadge) vbadge.textContent = practicedWords.size + ' 词已学';
+}
+
+/* ============================================
+   VIEW NAVIGATION
+   ============================================ */
+function showView(viewName) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active', 'fade-in'));
+  const map = { home:'homeView', alphabet:'alphabetView', vocabulary:'vocabularyView', conversation:'conversationView' };
+  const el = document.getElementById(map[viewName]);
+  el.classList.add('active', 'fade-in');
+  window.scrollTo({ top:0, behavior:'smooth' });
+  if (viewName === 'alphabet') renderAlphabet();
+  if (viewName === 'vocabulary') renderVocabTabs();
+  if (viewName === 'conversation') renderConvoTabs();
+}
+
+/* ============================================
+   ALPHABET MODULE
+   ============================================ */
+function renderAlphabet() {
+  const grid = document.getElementById('alphabetGrid');
+  grid.innerHTML = '';
+  alphabetData.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'letter-card' + (learnedLetters.has(item.letter) ? ' learned' : '');
+    card.style.animationDelay = (i * 0.025) + 's';
+    card.innerHTML = `<span class="letter-big">${item.letter}</span><span class="letter-small">${item.letter.toLowerCase()}</span><span class="letter-emoji">${item.emoji}</span><span class="letter-word">${item.word}</span>`;
+    card.addEventListener('click', (e) => openLetterDetail(item, e));
+    grid.appendChild(card);
+  });
+}
+
+function openLetterDetail(item, event) {
+  detailLetterData = item;
+  document.getElementById('detailLetter').textContent = item.letter;
+  document.getElementById('detailEmoji').textContent = item.emoji;
+  document.getElementById('detailWord').textContent = item.word;
+  document.getElementById('letterDetail').classList.add('active');
+  speakLetter(item.letter, item.word);
+  if (!learnedLetters.has(item.letter)) {
+    learnedLetters.add(item.letter);
+    localStorage.setItem('learnedLetters', JSON.stringify([...learnedLetters]));
+    addStar(event.clientX, event.clientY);
+    renderAlphabet();
+  }
+  markWordPracticed(item.word);
+}
+
+function closeLetterDetail() {
+  document.getElementById('letterDetail').classList.remove('active');
+  window.speechSynthesis.cancel();
+  document.getElementById('speakingIndicator').classList.remove('active');
+}
+function speakDetail() {
+  if (detailLetterData) speakLetter(detailLetterData.letter, detailLetterData.word);
+}
+document.getElementById('letterDetail').addEventListener('click', function(e) {
+  if (e.target === this) closeLetterDetail();
+});
+
+/* ============================================
+   VOCABULARY MODULE
+   ============================================ */
+function renderVocabTabs() {
+  const tabsEl = document.getElementById('vocabTabs');
+  tabsEl.innerHTML = '';
+  vocabCategories.forEach(cat => {
+    const tab = document.createElement('button');
+    tab.className = 'vocab-tab' + (cat.id === currentVocabTab ? ' active' : '');
+    tab.textContent = cat.icon + ' ' + cat.label;
+    tab.addEventListener('click', () => {
+      currentVocabTab = cat.id;
+      renderVocabTabs();
+      renderVocabGrid();
+    });
+    tabsEl.appendChild(tab);
+  });
+  renderVocabGrid();
+}
+
+function renderVocabGrid() {
+  const cat = vocabCategories.find(c => c.id === currentVocabTab) || vocabCategories[0];
+  const grid = document.getElementById('vocabGrid');
+  const info = document.getElementById('vocabCatInfo');
+  grid.innerHTML = '';
+  info.textContent = cat.icon + ' ' + cat.label + ' · ' + cat.words.length + ' 个单词';
+
+  cat.words.forEach((item, i) => {
+    const card = document.createElement('div');
+    const isColor = cat.type === 'color';
+    const isNumber = cat.type === 'number';
+    const isShape = cat.type === 'shape';
+    card.className = 'vocab-card' + (isColor ? ' color-card' : '') + (isNumber ? ' number-card' : '') + (isShape ? ' shape-card' : '');
+    card.style.animationDelay = (i * 0.035) + 's';
+
+    let visual = '';
+    if (isColor) {
+      visual = `<div class="color-swatch" style="background:${item.color};${item.en==='White'?'border:2px solid #ddd;':''}"></div>`;
+    } else if (isNumber) {
+      const dots = Array.from({length:Math.min(item.count,20)},()=>'<span class="number-dot"></span>').join('');
+      visual = `<div class="number-dots">${dots}</div>`;
+    } else if (isShape) {
+      visual = `<div class="shape-svg">${getShapeSVG(item.svg, shapeColors[i % shapeColors.length])}</div>`;
+    } else {
+      visual = `<span class="vocab-emoji">${item.emoji}</span>`;
+    }
+
+    card.innerHTML = `${visual}<span class="vocab-word">${item.en}</span><span class="vocab-chinese">${item.zh}</span>`;
+
+    card.addEventListener('click', (e) => {
+      speak(item.en);
+      markWordPracticed(item.en);
+      if (Math.random() < 0.12) addStar(e.clientX, e.clientY);
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+/* ============================================
+   CONVERSATION MODULE
+   ============================================ */
+function renderConvoTabs() {
+  const tabsEl = document.getElementById('convoTabs');
+  tabsEl.innerHTML = '';
+  convoCategories.forEach(cat => {
+    const tab = document.createElement('button');
+    tab.className = 'vocab-tab' + (cat.id === currentConvoTab ? ' active' : '');
+    tab.textContent = cat.icon + ' ' + cat.label;
+    tab.addEventListener('click', () => {
+      currentConvoTab = cat.id;
+      renderConvoTabs();
+      renderConvoGrid();
+    });
+    tabsEl.appendChild(tab);
+  });
+  renderConvoGrid();
+}
+
+function renderConvoGrid() {
+  const cat = convoCategories.find(c => c.id === currentConvoTab) || convoCategories[0];
+  const list = document.getElementById('convoList');
+  const info = document.getElementById('convoCatInfo');
+  list.innerHTML = '';
+  info.textContent = cat.icon + ' ' + cat.label + ' · ' + cat.scenes.length + ' 组对话';
+
+  cat.scenes.forEach((scene, si) => {
+    const el = document.createElement('div');
+    el.className = 'convo-scene';
+    el.style.animationDelay = (si * 0.08) + 's';
+    const bhtml = scene.bubbles.map(b => `
+      <div class="convo-bubble ${b.side}">
+        <span class="bubble-emoji">${b.emoji}</span>
+        <div>
+          <div class="vocab-word" style="font-size:1rem;">${b.text}</div>
+          <div style="font-size:0.75rem;color:#636E72;font-family:'Quicksand','Microsoft YaHei',sans-serif;font-weight:600;">${b.chinese}</div>
+        </div>
+      </div>
+    `).join('');
+
+    el.innerHTML = `<div class="scene-title">${scene.title}</div><div class="scene-bubbles">${bhtml}</div>`;
+    el.addEventListener('click', (e) => {
+      speakConversation(scene.bubbles.map(b => b.text), 0);
+      addStar(e.clientX, e.clientY);
+    });
+
+    list.appendChild(el);
+  });
+}
+
+function speakConversation(texts, index) {
+  if (index >= texts.length) return;
+  speak(texts[index], () => { setTimeout(() => speakConversation(texts, index + 1), 600); });
+}
+
+/* ============================================
+   Keyboard Shortcuts
+   ============================================ */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeLetterDetail();
+});
+
+/* ============================================
+   Initialize
+   ============================================ */
+(function init() {
+  updateProgress();
+
+  // Preload speech voices (Chrome loads them async)
+  if (window.speechSynthesis) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = () => {
+      window.speechSynthesis.getVoices();
+    };
+  }
+})();
+</script>
+</body>
+</html>
